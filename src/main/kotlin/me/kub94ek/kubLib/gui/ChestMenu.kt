@@ -15,7 +15,7 @@ import org.bukkit.inventory.ItemStack
  * @property id The unique ID of the menu.
  * @property contents The layout of the menu, defined as rows of characters.
  */
-open class ChestMenu(private val title: Component, override val id: String, private vararg val contents: String) : Menu {
+open class ChestMenu(private val title: Component, override val id: String, private val contents: List<String>) : Menu {
     init {
         // Validate that at least one row is provided and each row has exactly 9 items.
         require(contents.isNotEmpty()) { "At least one row of contents has to be specified" }
@@ -23,6 +23,8 @@ open class ChestMenu(private val title: Component, override val id: String, priv
             require(row.length == 9) { "Each row has to have 9 items" }
         }
     }
+
+    constructor(title: Component, id: String, vararg contents: String) : this(title, id, contents.toList())
 
     /** Maps characters to menu items. */
     val keyMap: HashMap<Char, MenuItem> = hashMapOf()

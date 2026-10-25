@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "me.kub94ek"
-version = "2.3"
+version = "2.3.1"
 
 repositories {
     mavenCentral()
