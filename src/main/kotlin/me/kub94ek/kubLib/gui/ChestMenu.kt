@@ -74,8 +74,8 @@ open class ChestMenu(private val title: Component, override val id: String, priv
         val invContents: MutableList<Char> = contents.flatMap { it.toList() }.toMutableList()
 
         // Fill the inventory with items based on the character mapping.
-        for (i in 0..< invContents.size) {
-            inv.setItem(i, createMenuItemStack(invContents[i], player))
+        for ((i, element) in invContents.withIndex()) {
+            inv.setItem(i, createMenuItemStack(element, player))
         }
 
         player.openInventory(inv)
