@@ -60,7 +60,7 @@ class CooldownManager {
 
     fun isOnCooldown(playerId: UUID, id: String): Boolean {
         val playerCooldowns = cooldowns[playerId] ?: return false
-        playerCooldowns[id] ?: return false
+        val _ = playerCooldowns[id] ?: return false
         return true
     }
 
