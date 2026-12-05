@@ -74,7 +74,7 @@ open class ChestMenu(private val title: Component, override val id: String, priv
         val invContents: MutableList<Char> = contents.flatMap { it.toList() }.toMutableList()
 
         // Fill the inventory with items based on the character mapping.
-        for ((i, element) in invContents.withIndex()) {
+        for ([i, element] in invContents.withIndex()) {
             inv.setItem(i, createMenuItemStack(element, player))
         }
 
@@ -100,8 +100,8 @@ open class ChestMenu(private val title: Component, override val id: String, priv
      */
     private fun createMenuItemStack(char: Char, player: Player): ItemStack {
         val menuItemStack = preparedItems[char]?.invoke(player) ?: keyMap[char]?.item ?: return emptyItem()
-        val itemMeta = menuItemStack.itemMeta
-        menuItemStack.itemMeta = itemMeta
+
+        if (menuItemStack.isEmpty) return menuItemStack
 
         NBT.modify(menuItemStack) {
             val menuCompound = it.resolveOrCreateCompound("kub_lib:data.menu")
