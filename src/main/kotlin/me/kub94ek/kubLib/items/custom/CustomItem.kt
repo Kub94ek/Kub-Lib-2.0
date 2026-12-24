@@ -17,13 +17,13 @@ abstract class CustomItem(
     flags: Map<Flags, Any> = emptyMap()
 ): Item(id, ItemStack(type), flags) {
     init {
-        createCustomItem(id, type, name, lore, model)
+        createCustomItem(id, name, lore, model)
     }
 
 
     open fun onCustomItemInteract(event: CustomItemInteractEvent) {}
 
-    private fun createCustomItem(id: String, type: Material, name: Component?,
+    private fun createCustomItem(id: String, name: Component?,
                                         lore: List<Component>?, model: String? = id) {
         val itemMeta = this.itemStack.itemMeta
         if (name != null) itemMeta.itemName(name)

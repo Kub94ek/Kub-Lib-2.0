@@ -1,3 +1,5 @@
+@file:Suppress("unused")
+
 package me.kub94ek.kubLib.recipes
 
 import me.kub94ek.kubLib.KubLib

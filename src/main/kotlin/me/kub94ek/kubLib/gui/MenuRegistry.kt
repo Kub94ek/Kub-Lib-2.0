@@ -1,3 +1,5 @@
+@file:Suppress("unused")
+
 package me.kub94ek.kubLib.gui
 
 import de.tr7zw.nbtapi.NBT

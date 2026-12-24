@@ -1,3 +1,5 @@
+@file:Suppress("unused")
+
 package me.kub94ek.kubLib.items
 
 import org.bukkit.entity.EntityType

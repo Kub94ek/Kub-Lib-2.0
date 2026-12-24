@@ -4,7 +4,7 @@ import org.bukkit.inventory.ItemStack
 
 open class Item(val id: String, open var itemStack: ItemStack, val flags: Map<Flags, Any> = emptyMap()) {
     init {
-        flags.forEach { (flag, data) ->
+        flags.forEach { [flag, data] ->
             if (!flag.isValidData(data)) {
                 throw IllegalArgumentException("Invalid data for flag ${flag.name} ($data)")
             }
