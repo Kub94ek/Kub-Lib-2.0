@@ -6,9 +6,3 @@ loader: me.kub94ek.kubLib.KubLibLoader
 api-version: '1.21.7'
 load: STARTUP
 authors: [ Kub94ek ]
-dependencies:
-  server:
-    NBTAPI:
-      load: BEFORE
-      required: true
-      join-classpath: true

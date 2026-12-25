@@ -9,15 +9,12 @@ plugins {
 }
 
 group = "me.kub94ek"
-version = "2.3.2"
+version = "2.3.3"
 
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/") {
         name = "papermc-repo"
-    }
-    maven("https://repo.codemc.io/repository/maven-public/") {
-        name = "CodeMC"
     }
 }
 
@@ -25,9 +22,6 @@ dependencies {
     // Core dependencies
     compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     compileOnly("org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.5.0")
-
-    // NBT API
-    compileOnly("de.tr7zw:item-nbt-api-plugin:2.15.7")
 }
 
 tasks.build {

@@ -2,8 +2,6 @@
 
 package me.kub94ek.kubLib.items
 
-import de.tr7zw.nbtapi.NBT
-import de.tr7zw.nbtapi.iface.ReadWriteNBT
 import me.kub94ek.kubLib.KubLib
 import me.kub94ek.kubLib.items.effects.ItemEffect
 import net.kyori.adventure.text.Component
@@ -14,9 +12,12 @@ import org.bukkit.entity.EntityType
 import org.bukkit.event.entity.EntityDeathEvent
 import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
+import org.bukkit.persistence.PersistentDataType
 import org.bukkit.scheduler.BukkitRunnable
 import java.util.EnumMap
 import java.util.function.Predicate
+
+val ITEM_ID_KEY = NamespacedKey.fromString("kub_lib:item_id")!!
 
 class ItemRegistry {
 
@@ -120,30 +121,12 @@ class ItemRegistry {
     }
 
     fun hasItemId(item: ItemStack): Boolean {
-        var hasId = false
-        NBT.get(item) {
-            hasId = it.getCompound("kub_lib:data")?.hasTag("item_id") ?: false
-        }
-        return hasId
+        return item.persistentDataContainer.has(ITEM_ID_KEY)
     }
 
     fun getItemId(item: ItemStack): String? {
-        var id: String? = null
-        NBT.get(item) {
-            id = it.getCompound("kub_lib:data")?.getString("item_id")
-        }
-        return id
+        return item.persistentDataContainer[ITEM_ID_KEY, PersistentDataType.STRING]
     }
-
-
-    fun getDataCompound(item: ItemStack): ReadWriteNBT? {
-        var compound: ReadWriteNBT? = null
-        NBT.modify(item) {
-            compound = it.getCompound("kub_lib:data")
-        }
-        return compound
-    }
-
 
     fun getItemIds(namespace: String? = null): List<String> {
         if (namespace == null) return items.keys.toList()
@@ -173,11 +156,9 @@ class ItemRegistry {
             model: String? = id
         ): ItemStack {
             val item = createItem(type, name, lore, model)
-
-            NBT.modify(item) {
-                it.getOrCreateCompound("kub_lib:data").setString("item_id", id)
+            item.editPersistentDataContainer {
+                it.set(ITEM_ID_KEY, PersistentDataType.STRING, id)
             }
-
             return item
         }
 
@@ -208,6 +189,7 @@ class ItemRegistry {
                 val equippable = it.equippable
                 equippable.model = NamespacedKey.fromString(assetId)
                 equippable.slot = slot
+                @Suppress("UsePropertyAccessSyntax") // IntelliJ making shit up again
                 it.setEquippable(equippable)
             }
             return item
