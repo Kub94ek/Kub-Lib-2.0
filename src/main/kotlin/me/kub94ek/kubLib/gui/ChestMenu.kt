@@ -2,13 +2,17 @@
 
 package me.kub94ek.kubLib.gui
 
-import de.tr7zw.nbtapi.NBT
 import net.kyori.adventure.text.Component
 import org.bukkit.Bukkit
 import org.bukkit.Material
+import org.bukkit.NamespacedKey
 import org.bukkit.entity.Player
 import org.bukkit.event.inventory.InventoryClickEvent
 import org.bukkit.inventory.ItemStack
+import org.bukkit.persistence.PersistentDataType
+
+val MENU_ID_KEY = NamespacedKey.fromString("kub_lib:menu_id")!!
+val MENU_CHAR_KEY = NamespacedKey.fromString("kub_lib:menu_char")!!
 
 /**
  * Represents a chest gui menu with customizable contents and behavior.
@@ -105,10 +109,9 @@ open class ChestMenu(private val title: Component, override val id: String, priv
 
         if (menuItemStack.isEmpty) return menuItemStack
 
-        NBT.modify(menuItemStack) {
-            val menuCompound = it.resolveOrCreateCompound("kub_lib:data.menu")
-            menuCompound.setString("id", id)
-            menuCompound.setString("item_char", "$char")
+        menuItemStack.editPersistentDataContainer {
+            it.set(MENU_ID_KEY, PersistentDataType.STRING, id)
+            it.set(MENU_CHAR_KEY, PersistentDataType.STRING, char.toString())
         }
 
         return menuItemStack
@@ -125,8 +128,8 @@ open class ChestMenu(private val title: Component, override val id: String, priv
         itemMeta.itemName(Component.text(" "))
         item.itemMeta = itemMeta
 
-        NBT.modify(item) {
-            it.resolveOrCreateCompound("kub_lib:data.menu").setString("id", id)
+        item.editPersistentDataContainer {
+            it.set(MENU_ID_KEY, PersistentDataType.STRING, id)
         }
 
         return item

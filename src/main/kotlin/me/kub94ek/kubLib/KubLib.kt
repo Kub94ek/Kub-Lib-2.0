@@ -1,6 +1,5 @@
 package me.kub94ek.kubLib
 
-import de.tr7zw.nbtapi.NBT
 import me.kub94ek.kubLib.cooldown.CooldownManager
 import me.kub94ek.kubLib.gui.MenuRegistry
 import me.kub94ek.kubLib.items.ItemRegistry
@@ -33,12 +32,6 @@ class KubLib : JavaPlugin() {
         pluginManager.registerEvents(CustomDropsListener(this), this)
         pluginManager.registerEvents(CustomItemListener(this), this)
         pluginManager.registerEvents(MenuListener(this), this)
-
-        if (!NBT.preloadApi()) {
-            logger.warning("NBT-API wasn't initialized properly, disabling the plugin")
-            server.pluginManager.disablePlugin(this)
-            return
-        }
     }
 
 

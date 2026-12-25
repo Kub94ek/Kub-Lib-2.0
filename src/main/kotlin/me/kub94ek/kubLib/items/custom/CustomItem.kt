@@ -1,12 +1,13 @@
 package me.kub94ek.kubLib.items.custom
 
-import de.tr7zw.nbtapi.NBT
 import me.kub94ek.kubLib.items.Flags
+import me.kub94ek.kubLib.items.ITEM_ID_KEY
 import me.kub94ek.kubLib.items.Item
 import net.kyori.adventure.text.Component
 import org.bukkit.Material
 import org.bukkit.NamespacedKey
 import org.bukkit.inventory.ItemStack
+import org.bukkit.persistence.PersistentDataType
 
 abstract class CustomItem(
     id: String,
@@ -31,11 +32,9 @@ abstract class CustomItem(
         if (lore != null) itemMeta.lore(lore)
         itemStack.itemMeta = itemMeta
 
-        NBT.modify(itemStack) { nbt ->
-            nbt.getOrCreateCompound("kub_lib:data")
-                .setString("item_id", id)
+        itemStack.editPersistentDataContainer {
+            it.set(ITEM_ID_KEY, PersistentDataType.STRING, id)
         }
-
     }
 
 }

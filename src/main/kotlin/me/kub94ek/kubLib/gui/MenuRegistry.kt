@@ -2,10 +2,10 @@
 
 package me.kub94ek.kubLib.gui
 
-import de.tr7zw.nbtapi.NBT
 import org.bukkit.entity.Player
 import org.bukkit.event.inventory.InventoryClickEvent
 import org.bukkit.inventory.ItemStack
+import org.bukkit.persistence.PersistentDataType
 
 /**
  * Manages the registration and interaction of menus.
@@ -22,12 +22,8 @@ class MenuRegistry {
      * @return The menu ID, or `null` if not found.
      */
     fun getMenuId(item: ItemStack): String? {
-        var id: String? = null
         if (item.type.isAir || item.amount <= 0) return null
-        NBT.get(item) {
-            id = it.resolveCompound("kub_lib:data.menu")?.getString("id")
-        }
-        return id
+        return item.persistentDataContainer[MENU_ID_KEY, PersistentDataType.STRING]
     }
 
     /**
@@ -37,11 +33,8 @@ class MenuRegistry {
      * @return The character, or `null` if not found.
      */
     fun getItemChar(item: ItemStack): String? {
-        var itemChar: String? = null
-        NBT.get(item) {
-            itemChar = it.resolveCompound("kub_lib:data.menu")?.getString("item_char")
-        }
-        return itemChar
+        if (item.type.isAir || item.amount <= 0) return null
+        return item.persistentDataContainer[MENU_CHAR_KEY, PersistentDataType.STRING]
     }
 
     /**
