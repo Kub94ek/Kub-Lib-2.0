@@ -88,10 +88,10 @@ class CraftingListener(kubLib: KubLib) : Listener {
     @EventHandler
     fun onPreSmithing(event: PrepareSmithingEvent) {
         val inv = event.inventory
-        val result = inv.result ?: return
+        val result = event.result ?: return
 
         if (shouldCancelCraft(inv.storageContents, result)) {
-            inv.result = EMPTY
+            event.result = EMPTY
         }
     }
 
