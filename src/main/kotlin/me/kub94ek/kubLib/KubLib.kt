@@ -1,5 +1,6 @@
 package me.kub94ek.kubLib
 
+import me.kub94ek.kubLib.attribute.AttributeRegistry
 import me.kub94ek.kubLib.cooldown.CooldownManager
 import me.kub94ek.kubLib.gui.MenuRegistry
 import me.kub94ek.kubLib.items.ItemRegistry
@@ -23,6 +24,9 @@ class KubLib : JavaPlugin() {
 
     /** Manager for handling cooldowns */
     val cooldownManager = CooldownManager()
+
+    /** Registry for custom attributes */
+    val attributeRegistry = AttributeRegistry()
 
     override fun onEnable() {
         kubLib = this
