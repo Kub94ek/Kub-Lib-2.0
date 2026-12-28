@@ -17,6 +17,8 @@ import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataContainer
 import org.bukkit.persistence.PersistentDataType
+import java.math.RoundingMode
+import java.text.DecimalFormat
 import kotlin.math.absoluteValue
 import kotlin.math.max
 import kotlin.math.min
@@ -62,7 +64,7 @@ class AttributeRegistry {
                 attribute.id,
                 PersistentDataType.LIST.dataContainers(),
                 mutableListOf<PersistentDataContainer>()
-            )
+            ).toMutableList()
 
         val attributeContainer = playerCustomAttributeModifiers.adapterContext.newPersistentDataContainer()
         attributeContainer[MODIFIER_ID_KEY, PersistentDataType.STRING] = attributeModifier.toString()
@@ -107,7 +109,7 @@ class AttributeRegistry {
         val equipment = player.equipment
         validEquipmentSlots.forEach {
             val itemModifiers = equipment.getItem(it).itemMeta
-                .getAttributeModifiers(dummyAttribute)
+                ?.getAttributeModifiers(dummyAttribute)
 
             if (itemModifiers.isNullOrEmpty()) return@forEach
 
@@ -272,9 +274,15 @@ class AttributeRegistry {
 
             return Component.translatable("attribute.modifier.$amountSign.$modifierOperation", color)
                 .arguments(
-                    Component.text(numberArgument),
+                    Component.text(decimalFormat.format(numberArgument)),
                     Component.translatable("attribute.name.${id.namespace}.${id.key}", fallbackName)
                 )
+        }
+        
+        companion object {
+            val decimalFormat = DecimalFormat("0.##").apply {
+                roundingMode = RoundingMode.HALF_UP
+            }
         }
     }
 
