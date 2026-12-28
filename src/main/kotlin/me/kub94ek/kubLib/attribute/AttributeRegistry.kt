@@ -3,6 +3,8 @@ package me.kub94ek.kubLib.attribute
 import io.papermc.paper.datacomponent.DataComponentTypes
 import io.papermc.paper.datacomponent.item.ItemAttributeModifiers
 import io.papermc.paper.datacomponent.item.attribute.AttributeModifierDisplay
+import me.kub94ek.kubLib.KubLib
+import me.kub94ek.kubLib.attribute.AttributeRegistry.CustomAttribute
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.TranslatableComponent
 import net.kyori.adventure.text.format.NamedTextColor
@@ -18,6 +20,16 @@ import org.bukkit.persistence.PersistentDataType
 import kotlin.math.absoluteValue
 import kotlin.math.max
 import kotlin.math.min
+
+fun ItemStack.addCustomModifier(attribute: CustomAttribute, attributeModifier: AttributeModifier) {
+    KubLib.getInstance().attributeRegistry.applyCustomModifier(this, attribute, attributeModifier)
+}
+fun Player.getCustomModifiers(attribute: CustomAttribute): List<AttributeModifier> =
+    KubLib.getInstance().attributeRegistry.getPlayerCustomModifiers(this, attribute)
+
+fun Player.addCustomModifier(attribute: CustomAttribute, attributeModifier: AttributeModifier) {
+    KubLib.getInstance().attributeRegistry.addPlayerCustomModifier(this, attribute, attributeModifier)
+}
 
 class AttributeRegistry {
     private val dummyAttribute = Attribute.TEMPT_RANGE
@@ -36,10 +48,6 @@ class AttributeRegistry {
     private val registeredAttributes: MutableMap<NamespacedKey, CustomAttribute> = mutableMapOf()
 
     fun getAttribute(key: NamespacedKey): CustomAttribute? = registeredAttributes[key]
-
-    fun Player.addCustomModifier(attribute: CustomAttribute, attributeModifier: AttributeModifier) {
-        addPlayerCustomModifier(this, attribute, attributeModifier)
-    }
 
     fun addPlayerCustomModifier(player: Player, attribute: CustomAttribute, attributeModifier: AttributeModifier) {
         val playerCustomAttributeModifiers =
@@ -78,10 +86,6 @@ class AttributeRegistry {
         registeredAttributes[attribute.id] = attribute
     }
 
-    fun ItemStack.addCustomModifier(attribute: CustomAttribute, attributeModifier: AttributeModifier) {
-        applyCustomModifier(this, attribute, attributeModifier)
-    }
-
     @Suppress("UnstableApiUsage")
     fun applyCustomModifier(item: ItemStack, attribute: CustomAttribute, attributeModifier: AttributeModifier) {
         val current = item.getDataOrDefault(DataComponentTypes.ATTRIBUTE_MODIFIERS, null)
@@ -95,6 +99,7 @@ class AttributeRegistry {
             dummyAttribute, getUsedModifier(attribute, attributeModifier),
             AttributeModifierDisplay.override { attribute.createFakeTranslatable(attributeModifier) })
 
+        item.setData(DataComponentTypes.ATTRIBUTE_MODIFIERS, resultingModifiers.build())
     }
 
     fun calculatePlayerValue(player: Player, attribute: CustomAttribute): Double {
@@ -114,8 +119,7 @@ class AttributeRegistry {
         return calculateValue(attribute, modifiers)
     }
 
-    fun Player.getCustomModifiers(attribute: CustomAttribute): List<AttributeModifier> =
-        getPlayerCustomModifiers(this, attribute)
+
 
     fun getPlayerCustomModifiers(player: Player, attribute: CustomAttribute): List<AttributeModifier> {
         val modifiers: MutableList<AttributeModifier> = mutableListOf()
