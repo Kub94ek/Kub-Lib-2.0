@@ -1,3 +1,5 @@
+@file:Suppress("unused")
+
 package me.kub94ek.kubLib.attribute
 
 import io.papermc.paper.datacomponent.DataComponentTypes
@@ -67,9 +69,9 @@ class AttributeRegistry {
             ).toMutableList()
 
         val attributeContainer = playerCustomAttributeModifiers.adapterContext.newPersistentDataContainer()
-        attributeContainer[MODIFIER_ID_KEY, PersistentDataType.STRING] = attributeModifier.toString()
+        attributeContainer[MODIFIER_ID_KEY, PersistentDataType.STRING] = attributeModifier.key.toString()
         attributeContainer[MODIFIER_AMOUNT_KEY, PersistentDataType.DOUBLE] = attributeModifier.amount
-        attributeContainer[MODIFIER_OPERATION_KEY, PersistentDataType.SHORT] = when (attributeModifier.operation) {
+        attributeContainer[MODIFIER_OPERATION_KEY, PersistentDataType.INTEGER] = when (attributeModifier.operation) {
             Operation.ADD_NUMBER -> 0
             Operation.ADD_SCALAR -> 1
             Operation.MULTIPLY_SCALAR_1 -> 2
@@ -165,6 +167,7 @@ class AttributeRegistry {
     fun calculateValue(attribute: CustomAttribute, modifiers: List<AttributeModifier>): Double =
         calculateValue(attribute.base, modifiers, attribute.min, attribute.max)
 
+    // Yoinked from https://minecraft.wiki/w/Attribute#Operations
     fun calculateValue(
         base: Double, modifiers: List<AttributeModifier>,
         min: Double? = null, max: Double? = null
